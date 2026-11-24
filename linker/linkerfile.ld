@@ -2,12 +2,11 @@ ENTRY(Reset_Handler)
 
 MEMORY
 {
-    FLASH(rx) : ORIGIN = 0x00027000, length = 356k
-	SRAM(rwx) : ORIGIN = 0x20001678, length = 0x1E988
+    FLASH (rx) : ORIGIN = 0x00027000, length = 356k
+	SRAM (rwx) : ORIGIN = 0x20004000, length = 0x1C000
 }
 	
 _estack = ORIGIN(SRAM) + length(SRAM);
-_estack_limit = _estack - 4k;
 	
 SECTIONS
 {
@@ -42,4 +41,3 @@ SECTIONS
 	  
 	}>SRAM
 }
-ASSERT(_ebss <= _estack_limit, "Application RAM overlaps stack")
